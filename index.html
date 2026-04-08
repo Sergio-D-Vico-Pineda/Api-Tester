@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="feather feather-zap">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>API Tester</span>
+            </div>
+            <div class="history-toggle" id="history-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="request-section">
+                <form id="request-form" class="request-bar">
+                    <select class="method-select" id="method-select">
+                        <option value="GET" selected>GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="PATCH">PATCH</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                    <input type="url" class="url-input" id="url-input" placeholder="https://api.example.com/v1/users"
+                        required>
+                    <button type="submit" class="send-btn">
+                        <span>Send</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="request-tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="params">Query Params</button>
+                        <button class="tab-btn" data-tab="headers">Headers</button>
+                        <button class="tab-btn" data-tab="body">JSON Body</button>
+                        <button class="tab-btn" data-tab="options">Options</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <div class="tab-pane active" id="params">
+                            <div class="key-value-list" id="query-params-container">
+                                <!-- Dynamic Key-Value Pairs -->
+                            </div>
+                            <button type="button" class="add-btn" id="add-param-btn">Add Param</button>
+                        </div>
+
+                        <div class="tab-pane" id="headers">
+                            <div class="key-value-list" id="headers-container">
+                                <!-- Dynamic Key-Value Pairs -->
+                            </div>
+                            <button type="button" class="add-btn" id="add-header-btn">Add Header</button>
+                        </div>
+
+                        <div class="tab-pane" id="body">
+                            <div class="body-mode-toggle" role="tablist" aria-label="Body input mode">
+                                <button type="button" class="body-mode-btn active" data-body-mode="builder">
+                                    Body Builder
+                                </button>
+                                <button type="button" class="body-mode-btn" data-body-mode="raw">
+                                    Raw JSON
+                                </button>
+                            </div>
+
+                            <div class="body-mode-panel active" data-body-panel="builder">
+                                <div class="body-builder-header">
+                                    <p>Build a JSON body with fields instead of writing the payload by hand.</p>
+                                    <button type="button" class="add-btn" id="add-body-field-btn">Add Field</button>
+                                </div>
+
+                                <div class="body-field-list" id="body-fields-container"></div>
+
+                                <div class="body-preview-block">
+                                    <label for="json-body">Generated JSON</label>
+                                    <textarea id="json-body" spellcheck="false" readonly
+                                        placeholder='{"key": "value"}'></textarea>
+                                </div>
+                            </div>
+
+                            <div class="body-mode-panel" data-body-panel="raw">
+                                <div class="json-editor-wrapper">
+                                    <textarea id="json-body-raw" spellcheck="false"
+                                        placeholder='{\n  "key": "value"\n}'></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="options">
+                            <div class="options-grid">
+                                <div class="option-group">
+                                    <label for="opt-mode">Mode</label>
+                                    <select id="opt-mode" class="option-select">
+                                        <option value="cors" selected>cors</option>
+                                        <option value="no-cors">no-cors</option>
+                                        <option value="same-origin">same-origin</option>
+                                        <option value="navigate">navigate</option>
+                                        <option value="websocket">websocket</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="opt-credentials">Credentials</label>
+                                    <select id="opt-credentials" class="option-select">
+                                        <option value="same-origin" selected>same-origin</option>
+                                        <option value="include">include</option>
+                                        <option value="omit">omit</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="opt-cache">Cache</label>
+                                    <select id="opt-cache" class="option-select">
+                                        <option value="default" selected>default</option>
+                                        <option value="no-store">no-store</option>
+                                        <option value="reload">reload</option>
+                                        <option value="no-cache">no-cache</option>
+                                        <option value="force-cache">force-cache</option>
+                                        <option value="only-if-cached">only-if-cached</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="opt-redirect">Redirect</label>
+                                    <select id="opt-redirect" class="option-select">
+                                        <option value="follow" selected>follow</option>
+                                        <option value="error">error</option>
+                                        <option value="manual">manual</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="opt-referrer">Referrer Policy</label>
+                                    <select id="opt-referrer" class="option-select">
+                                        <option value="" selected>default</option>
+                                        <option value="no-referrer">no-referrer</option>
+                                        <option value="no-referrer-when-downgrade">no-referrer-when-downgrade</option>
+                                        <option value="origin">origin</option>
+                                        <option value="origin-when-cross-origin">origin-when-cross-origin</option>
+                                        <option value="same-origin">same-origin</option>
+                                        <option value="strict-origin">strict-origin</option>
+                                        <option value="strict-origin-when-cross-origin">strict-origin-when-cross-origin
+                                        </option>
+                                        <option value="unsafe-url">unsafe-url</option>
+                                    </select>
+                                </div>
+                                <div class="option-group">
+                                    <label for="opt-integrity">Integrity</label>
+                                    <input type="text" id="opt-integrity" class="option-input" placeholder="sha384-...">
+                                </div>
+                                <div class="option-group checkbox-group">
+                                    <label for="opt-keepalive">Keepalive</label>
+                                    <input type="checkbox" id="opt-keepalive">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="response-section hidden" id="response-section">
+                <div class="response-header">
+                    <div class="meta-group">
+                        <span class="meta-label">Status:</span>
+                        <span class="meta-value status-badge" id="response-status">200 OK</span>
+                    </div>
+                    <div class="meta-group">
+                        <span class="meta-label">Time:</span>
+                        <span class="meta-value" id="response-time">124ms</span>
+                    </div>
+                    <div class="meta-group">
+                        <span class="meta-label">Size:</span>
+                        <span class="meta-value" id="response-size">2.4 KB</span>
+                    </div>
+                    <div class="response-header-right">
+                        <div class="meta-group response-url-group">
+                            <span class="meta-label">URL:</span>
+                            <span class="meta-value response-url"
+                                id="response-url">https://api.example.com/v1/users</span>
+                        </div>
+
+                        <div class="response-view-switch" role="tablist" aria-label="Response view">
+                            <button class="tab-btn active" data-res-tab="preview">Preview</button>
+                            <button class="tab-btn" data-res-tab="raw">Raw</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="response-body-container">
+                    <pre id="response-preview"><code></code></pre>
+                    <pre id="response-raw" class="hidden"><code></code></pre>
+                </div>
+            </section>
+
+            <section class="empty-state" id="empty-state">
+                <div class="empty-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                        class="feather feather-send">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <h3>Ready to Test</h3>
+                    <p>Enter a URL and send your first request</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template id="key-value-template">
+        <div class="key-value-pair">
+            <input type="text" class="kv-input key" placeholder="Key">
+            <input type="text" class="kv-input value" placeholder="Value">
+            <button type="button" class="remove-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </template>
+
+    <template id="body-field-template">
+        <div class="body-field-row">
+            <input type="text" class="body-field-input body-field-key" placeholder="Field name">
+            <select class="body-field-input body-field-type">
+                <option value="string" selected>String</option>
+                <option value="number">Number</option>
+                <option value="boolean">Boolean</option>
+                <option value="null">Null</option>
+                <option value="json">JSON</option>
+            </select>
+            <input type="text" class="body-field-input body-field-value" placeholder="Value">
+            <button type="button" class="remove-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
